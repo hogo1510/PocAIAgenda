@@ -1,0 +1,55 @@
+╔════════════════════════════════════════════════════════════════════╗
+║           KAPPER AI CHATBOT - FRONTEND STARTEN                     ║
+╚════════════════════════════════════════════════════════════════════╝
+
+STAP 1: START DE BACKEND
+-------------------------
+1. Open IntelliJ IDEA
+2. Start de BarberChatbotApplication
+3. Wacht tot je ziet: "Started BarberChatbotApplication"
+4. De backend draait nu op: http://localhost:8080
+
+
+STAP 2: OPEN DE FRONTEND
+-------------------------
+EENVOUDIGSTE MANIER:
+→ Dubbelklik op "index.html" in deze map
+→ Het opent automatisch in je standaard browser
+
+
+ALTERNATIEF (met lokale server):
+Als je Python hebt geïnstalleerd:
+1. Open een terminal/CMD in deze map
+2. Voer uit: python -m http.server 3000
+3. Open in browser: http://localhost:3000
+
+
+STAP 3: TEST DE APPLICATIE
+---------------------------
+Probeer deze voorbeelden in de chatbot:
+
+✅ "Ik wil een afspraak maken voor morgen om 14:00 bij Jan"
+✅ "Toon alle afspraken voor vandaag"
+✅ "Welke tijden zijn beschikbaar deze week?"
+✅ "Boek een knipbeurt voor vrijdag om 10:00"
+
+
+PROBLEEMOPLOSSING
+-----------------
+❌ Chatbot reageert niet?
+   → Controleer of de backend draait
+   → Druk F12 in browser en check de Console voor errors
+
+❌ CORS errors?
+   → Herstart de backend (de CorsConfig moet ingeladen worden)
+
+❌ Afspraken laden niet?
+   → Open http://localhost:8080/api/appointments in browser
+   → Moet een JSON response geven
+
+
+TIPS
+----
+• Open de browser Developer Tools (F12) om API calls te zien
+• De afspraken lijst refresht automatisch na acties
+• Je kunt ook handmatig refreshen met de knop

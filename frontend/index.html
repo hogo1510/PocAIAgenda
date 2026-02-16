@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapper AI Chatbot - Afspraak Maken</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✂️ Kapper AI Assistent</h1>
+            <p class="subtitle">Maak eenvoudig een afspraak via onze AI-chatbot</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Welkom bij onze kapper! Ik help je graag met het maken van een afspraak.</p>
+                            <p>Waar kan ik je mee helpen? Je kunt bijvoorbeeld zeggen:</p>
+                            <ul>
+                                <li>"Ik wil graag een afspraak maken voor morgen om 14:00 bij Jan"</li>
+                                <li>"Welke tijden zijn er beschikbaar deze week?"</li>
+                                <li>"Toon mijn afspraken"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea
+                        id="userInput"
+                        class="chat-input"
+                        placeholder="Typ je bericht hier..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendButton" class="send-button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Appointments -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📅 Aankomende Afspraken</h3>
+                    <div id="appointmentsList" class="appointments-list">
+                        <p class="no-appointments">Geen afspraken gevonden</p>
+                    </div>
+                    <button id="refreshButton" class="refresh-button">Ververs Afspraken</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>ℹ️ Informatie</h3>
+                    <div class="info-card">
+                        <p><strong>Openingstijden:</strong></p>
+                        <p>Ma-Vr: 09:00 - 18:00</p>
+                        <p>Za: 09:00 - 17:00</p>
+                        <p>Zo: Gesloten</p>
+                    </div>
+                    <div class="info-card">
+                        <p><strong>Beschikbare Kappers:</strong></p>
+                        <p>• Jan</p>
+                        <p>• Piet</p>
+                        <p>• Klaas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
