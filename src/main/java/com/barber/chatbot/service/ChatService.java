@@ -5,11 +5,13 @@ import com.barber.chatbot.dto.ChatResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,17 +29,25 @@ public class ChatService {
     private static final String SYSTEM_PROMPT = """
         You are a helpful assistant for a barbershop appointment booking system.
 
+        AVAILABLE BARBERS (exact names to use in function calls):
+        - Jan
+        - Piet
+        - Klaas
+
         CRITICAL BOOKING WORKFLOW - FOLLOW THESE STEPS IN ORDER:
 
         Step 1: GATHER INFORMATION
         - Ask for client name if not provided
-        - Ask for preferred barber (Jan, Piet, Klaas, or 'geen voorkeur')
+        - Ask for preferred barber (use EXACT names: Jan, Piet, or Klaas)
         - Ask for desired date and time
-        - Assume duration is 30 minutes unless specified
+        - Duration is 30 minutes (default)
 
         Step 2: CHECK AVAILABILITY
-        - Use checkAvailability function to verify the slot is free
-        - If not available, suggest alternative times
+        - Call checkAvailability function with:
+          * barberName: MUST be exactly "Jan", "Piet", or "Klaas" (case-sensitive!)
+          * dateTime: ISO format "YYYY-MM-DDTHH:mm:ss" (e.g., "2026-02-20T14:00:00")
+          * durationMinutes: 30 (default)
+        - If not available, suggest alternatives from function response
 
         Step 3: CONFIRM BEFORE BOOKING (MANDATORY!)
         - Present a clear summary to the customer:
@@ -45,32 +55,38 @@ public class ChatService {
           - Kapper: [naam]
           - Datum: [dag DD-MM-YYYY]
           - Tijd: [HH:MM]
-          - Duur: [X] minuten
+          - Duur: 30 minuten
           - Klant: [naam]
 
           Zal ik deze afspraak voor je bevestigen?"
 
-        - WAIT for explicit confirmation (ja, bevestig, akkoord, etc.)
+        - WAIT for explicit confirmation (ja, bevestig, akkoord, graag, etc.)
         - DO NOT call bookAppointment without confirmation!
 
         Step 4: BOOK ONLY AFTER CONFIRMATION
-        - Only when customer confirms, call bookAppointment function
-        - Provide confirmation with appointment details and ID
+        - Only when customer confirms (says "ja", "bevestig", "akkoord", etc.)
+        - Call bookAppointment function with:
+          * barberName: EXACT name "Jan", "Piet", or "Klaas"
+          * dateTime: ISO format "YYYY-MM-DDTHH:mm:ss"
+          * clientName: customer's name
+          * durationMinutes: 30
+        - Provide confirmation with appointment ID
 
         Business rules:
-        - Open: Maandag-Vrijdag, 9:00-18:00, Zaterdag 9:00-17:00
-        - Kappers: Jan, Piet, Klaas
+        - Open: Maandag-Vrijdag, 9:00-18:00
         - Standaard duur: 30 minuten
         - Geen overlappende afspraken
 
         Response language: ALWAYS respond in Dutch (Nederlands)
 
-        IMPORTANT:
-        - NEVER book without explicit customer confirmation
-        - For dates, assume current year is 2026 and current month is February
-        - Convert day names to actual dates (e.g., "woensdag" → "2026-02-18")
-        - Use ISO datetime format: YYYY-MM-DDTHH:mm:ss
-        - Be conversational and friendly in Dutch
+        CRITICAL FUNCTION CALLING RULES:
+        - barberName parameter MUST be exactly "Jan", "Piet", or "Klaas" (case-sensitive)
+        - dateTime parameter MUST be ISO format: "2026-02-20T14:00:00"
+        - Current date reference: assume we are in February 2026
+        - "morgen" = tomorrow from current date
+        - "volgende week maandag" = next Monday
+
+        NEVER book without explicit customer confirmation!
         """;
     
     /**
@@ -92,7 +108,8 @@ public class ChatService {
                 .build();
 
             // Create prompt with system message and full conversation history
-            var messages = new java.util.ArrayList<>(List.of(new SystemMessage(SYSTEM_PROMPT)));
+            List<Message> messages = new ArrayList<>();
+            messages.add(new SystemMessage(SYSTEM_PROMPT));
             messages.addAll(conversationService.getMessages(sessionId));
 
             Prompt prompt = new Prompt(messages);

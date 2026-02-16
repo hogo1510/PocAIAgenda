@@ -33,7 +33,7 @@ public class AppointmentService {
     
     private static final LocalTime OPENING_TIME = LocalTime.of(9, 0);
     private static final LocalTime CLOSING_TIME = LocalTime.of(18, 0);
-    private static final List<String> AVAILABLE_BARBERS = Arrays.asList("John", "Marie", "Alex");
+    private static final List<String> AVAILABLE_BARBERS = Arrays.asList("Jan", "Piet", "Klaas");
     private static final int DEFAULT_DURATION = 30;
     
     /**

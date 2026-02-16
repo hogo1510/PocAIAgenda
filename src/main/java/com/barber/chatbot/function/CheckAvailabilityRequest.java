@@ -10,11 +10,11 @@ import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 public record CheckAvailabilityRequest(
     
     @JsonProperty(required = true)
-    @JsonPropertyDescription("Name of the barber (John, Marie, or Alex). Use 'any' if client has no preference")
+    @JsonPropertyDescription("Name of the barber - MUST be exactly 'Jan', 'Piet', or 'Klaas' (case-sensitive). Use 'any' if client has no preference")
     String barberName,
-    
+
     @JsonProperty(required = true)
-    @JsonPropertyDescription("Date and time in ISO format (e.g., '2025-02-19T14:00:00')")
+    @JsonPropertyDescription("Date and time in ISO format (e.g., '2026-02-19T14:00:00')")
     String dateTime,
     
     @JsonProperty(required = true)

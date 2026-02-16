@@ -30,7 +30,7 @@ public class AppointmentFunctions {
      */
     @Bean
     @Description("Check if a time slot is available for a barber. " +
-                "Use barberName='any' to check all barbers. " +
+                "barberName MUST be exactly 'Jan', 'Piet', or 'Klaas' (case-sensitive), or 'any' to check all barbers. " +
                 "Returns availability status and alternatives if not available.")
     public Function<CheckAvailabilityRequest, AvailabilityResponse> checkAvailability() {
         return request -> {
@@ -53,7 +53,7 @@ public class AppointmentFunctions {
                 log.error("Failed to parse datetime: {}", request.dateTime(), e);
                 return AvailabilityResponse.builder()
                     .available(false)
-                    .message("Invalid date/time format. Please use ISO format like '2025-02-19T14:00:00'")
+                    .message("Invalid date/time format. Please use ISO format like '2026-02-19T14:00:00'")
                     .build();
             } catch (Exception e) {
                 log.error("Error checking availability", e);
@@ -70,6 +70,7 @@ public class AppointmentFunctions {
      */
     @Bean
     @Description("Book an appointment for a client with a specific barber at a specific time. " +
+                "barberName MUST be exactly 'Jan', 'Piet', or 'Klaas' (case-sensitive). " +
                 "Only call this after confirming availability with checkAvailability function. " +
                 "Returns booking confirmation with appointment ID.")
     public Function<BookAppointmentRequest, BookingResponse> bookAppointment() {
