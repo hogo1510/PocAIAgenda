@@ -9,7 +9,7 @@ Haal een gratis Groq API key op: [https://console.groq.com/keys](https://console
 ## Stap 2: Configureer
 
 ```bash
-export GROQ_API_KEY=gsk_your_actual_key_here
+export GROQ_API_KEY=jouw_groq_api_key
 ```
 
 ## Stap 3: Start
